@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - SUPLE FIT</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">SUPLE<span>FIT</span></a>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+      </nav>
+      <div class="header-acoes">
+        <a href="carrinho.html" class="btn-carrinho">
+          🛒 Carrinho
+          <span class="carrinho-contador" style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="auth-container">
+    <h2>👋 Bem-vindo de volta</h2>
+    <p>Entre na sua conta para continuar</p>
+
+    <div id="msg"></div>
+
+    <div class="form-group">
+      <label>E-mail</label>
+      <input type="email" id="login-email" placeholder="seu@email.com">
+    </div>
+    <div class="form-group">
+      <label>Senha</label>
+      <input type="password" id="login-senha" placeholder="Sua senha">
+    </div>
+    <button class="btn btn-primario btn-bloco" onclick="fazerLogin()" style="margin-top:0.5rem">Entrar</button>
+
+    <div class="auth-footer">
+      Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        © 2025 SUPLE FIT. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    function fazerLogin() {
+      const email = document.getElementById('login-email').value;
+      const senha = document.getElementById('login-senha').value;
+      if (!email || !senha) {
+        document.getElementById('msg').innerHTML = '<div class="mensagem mensagem-erro">Preencha todos os campos.</div>';
+        return;
+      }
+      // Simulação de login
+      setUsuario({ nome: 'Usuário SUPLE FIT', email });
+      const params = new URLSearchParams(window.location.search);
+      const redirect = params.get('redirect') || 'minha-conta.html';
+      window.location.href = redirect;
+    }
+  </script>
+</body>
+</html>
+

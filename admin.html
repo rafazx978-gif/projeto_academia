@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - SUPLE FIT</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">SUPLE<span>FIT</span></a>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="minha-conta.html">Minha Conta</a>
+      </nav>
+      <div class="header-acoes">
+        <a href="#" onclick="logoutAdmin();return false;" class="btn-carrinho">Sair</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN ADMIN -->
+  <section id="admin-login" class="secao">
+    <div class="container">
+      <div class="auth-container" style="max-width:420px">
+        <h2>🔐 Acesso Administrativo</h2>
+        <p>Digite a senha para acessar o painel</p>
+        <div class="form-group">
+          <label>Senha</label>
+          <input type="password" id="admin-senha" placeholder="Digite a senha">
+        </div>
+        <button class="btn btn-primario btn-bloco" onclick="loginAdmin()">Entrar</button>
+        <p id="admin-erro" class="mensagem mensagem-erro escondido" style="margin-top:1rem">Senha incorreta!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD ADMIN -->
+  <section id="admin-dashboard" class="secao escondido">
+    <div class="container">
+      <h2 class="secao-titulo">📊 Painel Administrativo</h2>
+      <p class="secao-subtitulo">Visão geral das vendas e pedidos</p>
+
+      <!-- CARDS MÉTRICAS -->
+      <div class="admin-cards">
+        <div class="admin-card">
+          <div class="admin-card-icon">📦</div>
+          <div class="admin-card-info">
+            <span class="admin-card-label">Total de Pedidos</span>
+            <span class="admin-card-valor" id="metrica-pedidos">0</span>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-icon">💰</div>
+          <div class="admin-card-info">
+            <span class="admin-card-label">Receita Total</span>
+            <span class="admin-card-valor" id="metrica-receita">R$ 0,00</span>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-icon">📈</div>
+          <div class="admin-card-info">
+            <span class="admin-card-label">Ticket Médio</span>
+            <span class="admin-card-valor" id="metrica-ticket">R$ 0,00</span>
+          </div>
+        </div>
+        <div class="admin-card">
+          <div class="admin-card-icon">⏳</div>
+          <div class="admin-card-info">
+            <span class="admin-card-label">Pendentes</span>
+            <span class="admin-card-valor" id="metrica-pendentes">0</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- GRÁFICO -->
+      <div class="admin-grafico-container">
+        <h3>Vendas por Dia</h3>
+        <div class="admin-grafico" id="grafico-vendas"></div>
+      </div>
+
+      <!-- TABELA DE PEDIDOS -->
+      <div class="admin-tabela-container">
+        <h3>📋 Todos os Pedidos</h3>
+        <div class="admin-tabela-wrapper">
+          <table class="admin-tabela" id="tabela-pedidos">
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Data</th>
+                <th>Cliente</th>
+                <th>Itens</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="admin-pedidos-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      checkAdmin();
+    });
+  </script>
+</body>
+</html>
+

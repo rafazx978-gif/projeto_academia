@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pedido Confirmado - SUPLE FIT</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">SUPLE<span>FIT</span></a>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="minha-conta.html">Minha Conta</a>
+      </nav>
+      <div class="header-acoes">
+        <div id="header-auth"></div>
+        <a href="carrinho.html" class="btn-carrinho">
+          🛒 Carrinho
+          <span class="carrinho-contador" style="display:none">0</span>
+        </a>
+      </div>
+  </header>
+
+  <section class="secao">
+    <div class="container" style="max-width:600px;text-align:center">
+      <div id="conteudo-confirmacao"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        © 2025 SUPLE FIT. Todos os direitos reservados.
+      </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const pedidoId = params.get('id');
+    const status = params.get('status');
+    const pedido = getPedido(pedidoId);
+
+    if (!pedido) {
+      document.getElementById('conteudo-confirmacao').innerHTML = `
+        <h2>Pedido não encontrado</h2>
+        <a href="index.html" class="btn btn-primario" style="margin-top:1rem">Voltar à loja</a>
+      `;
+    } else {
+      let html = `
+        <div style="font-size:4rem;margin-bottom:1rem">${status === 'pago' ? '✅' : '📱'}</div>
+        <h1 style="margin-bottom:0.5rem">${status === 'pago' ? 'Pagamento Aprovado!' : 'Pedido Recebido!'}</h1>
+        <p style="color:var(--cor-texto-sec);margin-bottom:2rem">${pedido.id} • ${pedido.data}</p>
+      `;
+
+      if (pedido.metodo === 'pix' && status !== 'pago') {
+        const pix = gerarPix();
+        html += `
+          <div class="pix-area" style="margin-bottom:2rem;text-align:center">
+            <h3 style="margin-bottom:1rem">Pague com PIX</h3>
+            <div class="pix-qr">
+              <svg viewBox="0 0 200 200" width="180" height="180">
+                <rect width="200" height="200" fill="#fff"/>
+                <rect x="10" y="10" width="60" height="60" fill="#000"/>
+                <rect x="20" y="20" width="40" height="40" fill="#fff"/>
+                <rect x="30" y="30" width="20" height="20" fill="#000"/>
+                <rect x="130" y="10" width="60" height="60" fill="#000"/>
+                <rect x="140" y="20" width="40" height="40" fill="#fff"/>
+                <rect x="150" y="30" width="20" height="20" fill="#000"/>
+                <rect x="10" y="130" width="60" height="60" fill="#000"/>
+                <rect x="20" y="140" width="40" height="40" fill="#fff"/>
+                <rect x="30" y="150" width="20" height="20" fill="#000"/>
+                <rect x="80" y="10" width="10" height="10" fill="#000"/>
+                <rect x="100" y="10" width="10" height="10" fill="#000"/>
+                <rect x="80" y="30" width="10" height="10" fill="#000"/>
+                <rect x="110" y="40" width="10" height="10" fill="#000"/>
+                <rect x="90" y="50" width="10" height="10" fill="#000"/>
+                <rect x="80" y="60" width="10" height="10" fill="#000"/>
+                <rect x="100" y="60" width="10" height="10" fill="#000"/>
+                <rect x="120" y="70" width="10" height="10" fill="#000"/>
+                <rect x="140" y="80" width="10" height="10" fill="#000"/>
+                <rect x="160" y="80" width="10" height="10" fill="#000"/>
+                <rect x="180" y="80" width="10" height="10" fill="#000"/>
+                <rect x="80" y="90" width="10" height="10" fill="#000"/>
+                <rect x="100" y="90" width="10" height="10" fill="#000"/>
+                <rect x="130" y="90" width="10" height="10" fill="#000"/>
+                <rect x="150" y="100" width="10" height="10" fill="#000"/>
+                <rect x="170" y="100" width="10" height="10" fill="#000"/>
+                <rect x="80" y="110" width="10" height="10" fill="#000"/>
+                <rect x="110" y="110" width="10" height="10" fill="#000"/>
+                <rect x="140" y="110" width="10" height="10" fill="#000"/>
+                <rect x="160" y="120" width="10" height="10" fill="#000"/>
+                <rect x="180" y="120" width="10" height="10" fill="#000"/>
+                <rect x="80" y="130" width="10" height="10" fill="#000"/>
+                <rect x="100" y="130" width="10" height="10" fill="#000"/>
+                <rect x="120" y="130" width="10" height="10" fill="#000"/>
+                <rect x="150" y="140" width="10" height="10" fill="#000"/>
+                <rect x="170" y="140" width="10" height="10" fill="#000"/>
+                <rect x="80" y="150" width="10" height="10" fill="#000"/>
+                <rect x="110" y="150" width="10" height="10" fill="#000"/>
+                <rect x="140" y="150" width="10" height="10" fill="#000"/>
+                <rect x="160" y="160" width="10" height="10" fill="#000"/>
+                <rect x="180" y="160" width="10" height="10" fill="#000"/>
+                <rect x="80" y="170" width="10" height="10" fill="#000"/>
+                <rect x="100" y="170" width="10" height="10" fill="#000"/>
+                <rect x="130" y="170" width="10" height="10" fill="#000"/>
+                <rect x="150" y="180" width="10" height="10" fill="#000"/>
+                <rect x="170" y="180" width="10" height="10" fill="#000"/>
+                <rect x="10" y="80" width="10" height="10" fill="#000"/>
+                <rect x="30" y="80" width="10" height="10" fill="#000"/>
+                <rect x="50" y="80" width="10" height="10" fill="#000"/>
+                <rect x="10" y="100" width="10" height="10" fill="#000"/>
+                <rect x="40" y="100" width="10" height="10" fill="#000"/>
+                <rect x="60" y="100" width="10" height="10" fill="#000"/>
+                <rect x="10" y="120" width="10" height="10" fill="#000"/>
+                <rect x="30" y="120" width="10" height="10" fill="#000"/>
+                <rect x="50" y="120" width="10" height="10" fill="#000"/>
+                <rect x="10" y="140" width="10" height="10" fill="#000"/>
+                <rect x="40" y="140" width="10" height="10" fill="#000"/>
+                <rect x="60" y="140" width="10" height="10" fill="#000"/>
+                <rect x="10" y="160" width="10" height="10" fill="#000"/>
+                <rect x="30" y="160" width="10" height="10" fill="#000"/>
+                <rect x="50" y="160" width="10" height="10" fill="#000"/>
+                <rect x="10" y="180" width="10" height="10" fill="#000"/>
+                <rect x="40" y="180" width="10" height="10" fill="#000"/>
+                <rect x="60" y="180" width="10" height="10" fill="#000"/>
+              </svg>
+            </div>
+            <div class="pix-codigo">${pix.chave}</div>
+            <button class="btn btn-secundario" onclick="navigator.clipboard.writeText('${pix.chave}');mostrarToast('Código copiado!')">📋 Copiar Código</button>
+            <p style="margin-top:1rem;font-size:0.85rem;color:var(--cor-texto-sec)">O pagamento será confirmado automaticamente em até 5 minutos.</p>
+          </div>
+        `;
+      }
+
+      if (pedido.endereco) {
+        const end = pedido.endereco;
+        html += `
+          <div style="background:var(--cor-surface);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:1.5rem;text-align:left;margin-bottom:2rem">
+            <h3 style="margin-bottom:1rem">📍 Endereço de Entrega</h3>
+            <p style="margin:0.2rem 0">${end.rua}, ${end.numero}${end.complemento ? ' - ' + end.complemento : ''}</p>
+            <p style="margin:0.2rem 0">${end.cidade} - ${end.estado}, ${end.cep}</p>
+          </div>
+        `;
+      }
+
+      html += `
+        <div style="background:var(--cor-surface);border:1px solid var(--cor-borda);border-radius:var(--raio);padding:1.5rem;text-align:left;margin-bottom:2rem">
+          <h3 style="margin-bottom:1rem">Resumo do Pedido</h3>
+          ${pedido.itens.map(i => `<div style="display:flex;justify-content:space-between;padding:0.4rem 0"><span>${i.qtd}x ${i.nome}</span><span>${formatarPreco(i.preco * i.qtd)}</span></div>`).join('')}
+          <div style="border-top:1px solid var(--cor-borda);margin-top:1rem;padding-top:1rem;display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem">
+            <span>Total</span>
+            <span style="color:var(--cor-primaria)">${formatarPreco(pedido.total)}</span>
+          </div>
+        <a href="pedidos.html" class="btn btn-primario">📦 Ver Meus Pedidos</a>
+        <a href="index.html" class="btn btn-secundario" style="margin-left:0.5rem">🏠 Voltar à Loja</a>
+      `;
+
+      document.getElementById('conteudo-confirmacao').innerHTML = html;
+    }
+  </script>
+</body>
+</html>

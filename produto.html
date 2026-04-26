@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto - SUPLE FIT</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">SUPLE<span>FIT</span></a>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="minha-conta.html">Minha Conta</a>
+      </nav>
+      <div class="header-acoes">
+        <div id="header-auth"></div>
+        <a href="carrinho.html" class="btn-carrinho">
+          🛒 Carrinho
+          <span class="carrinho-contador" style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="produto-detalhe" id="produto-detalhe"></div>
+  </div>
+
+  <section class="secao" style="background:var(--cor-surface);border-top:1px solid var(--cor-borda)">
+    <div class="container">
+      <h2 class="secao-titulo">Você também pode gostar</h2>
+      <div class="grid-produtos" id="relacionados"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        © 2025 SUPLE FIT. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const id = Number(params.get('id'));
+    const produto = getProduto(id);
+
+    if (!produto) {
+      document.getElementById('produto-detalhe').innerHTML = '<h2>Produto não encontrado</h2>';
+    } else {
+      document.title = produto.nome + ' - SUPLE FIT';
+      window.qtd = 1;
+      document.getElementById('produto-detalhe').innerHTML = `
+        <div class="produto-img">${produto.imagem}</div>
+        <div class="produto-info">
+          <span class="badge badge-verde">${produto.categoria}</span>
+          <h1>${produto.nome}</h1>
+          <div class="preco">
+            ${formatarPreco(produto.preco)}
+            <span class="preco-antigo">${formatarPreco(produto.precoAntigo)}</span>
+          </div>
+          <p class="descricao">${produto.descricao}</p>
+          <div class="quantidade">
+            <button onclick="if(window.qtd>1){window.qtd--;document.getElementById('qtd-val').textContent=window.qtd}">−</button>
+            <span id="qtd-val">1</span>
+            <button onclick="window.qtd++;document.getElementById('qtd-val').textContent=window.qtd">+</button>
+          </div>
+          <button class="btn btn-primario btn-grande" onclick="adicionarAoCarrinho(${produto.id}, window.qtd);window.location.href='carrinho.html'" style="margin-bottom:1rem">
+            🛒 Comprar Agora
+          </button>
+          <button class="btn btn-secundario btn-bloco" onclick="adicionarAoCarrinho(${produto.id}, window.qtd)">
+            ➕ Adicionar ao Carrinho
+          </button>
+        </div>
+      `;
+      renderizarProdutos('#relacionados', p => p.categoria === produto.categoria && p.id !== produto.id, 4);
+    }
+  </script>
+</body>
+</html>
+

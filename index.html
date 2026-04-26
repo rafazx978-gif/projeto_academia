@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUPLE FIT - Suplementos de Alta Performance</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">SUPLE<span>FIT</span></a>
+      <nav class="nav">
+        <a href="index.html" class="ativo">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="minha-conta.html">Minha Conta</a>
+      </nav>
+      <div class="header-acoes">
+        <div id="header-auth"></div>
+        <a href="carrinho.html" class="btn-carrinho">
+          🛒 Carrinho
+          <span class="carrinho-contador" style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h1>Suplementos de <span>Alta Performance</span></h1>
+      <p>Whey protein, creatina, pré-treinos e muito mais com os melhores preços e entrega rápida para todo o Brasil.</p>
+      <a href="produtos.html" class="btn btn-primario btn-grande">Ver Produtos</a>
+    </div>
+  </section>
+
+  <!-- DESTAQUES -->
+  <section class="secao">
+    <div class="container">
+      <h2 class="secao-titulo">🔥 Produtos em Destaque</h2>
+      <p class="secao-subtitulo">Os mais vendidos da semana</p>
+      <div class="grid-produtos" id="destaques"></div>
+    </div>
+  </section>
+
+  <!-- CATEGORIAS -->
+  <section class="secao" style="background:var(--cor-surface);border-top:1px solid var(--cor-borda);border-bottom:1px solid var(--cor-borda)">
+    <div class="container">
+      <h2 class="secao-titulo">Categorias</h2>
+      <p class="secao-subtitulo">Encontre o suplemento ideal para seu objetivo</p>
+      <div class="grid-produtos" style="grid-template-columns:repeat(auto-fill,minmax(180px,1fr))">
+        <a href="produtos.html?cat=Proteínas" class="card-produto" style="text-align:center;padding:2rem 1rem">
+          <div style="font-size:3rem;margin-bottom:0.5rem">🥛</div>
+          <h3>Proteínas</h3>
+        </a>
+        <a href="produtos.html?cat=Performance" class="card-produto" style="text-align:center;padding:2rem 1rem">
+          <div style="font-size:3rem;margin-bottom:0.5rem">⚡</div>
+          <h3>Performance</h3>
+        </a>
+        <a href="produtos.html?cat=Energia" class="card-produto" style="text-align:center;padding:2rem 1rem">
+          <div style="font-size:3rem;margin-bottom:0.5rem">🔥</div>
+          <h3>Energia</h3>
+        </a>
+        <a href="produtos.html?cat=Saúde" class="card-produto" style="text-align:center;padding:2rem 1rem">
+          <div style="font-size:3rem;margin-bottom:0.5rem">💊</div>
+          <h3>Saúde</h3>
+        </a>
+        <a href="produtos.html?cat=Emagrecimento" class="card-produto" style="text-align:center;padding:2rem 1rem">
+          <div style="font-size:3rem;margin-bottom:0.5rem">🌶️</div>
+          <h3>Emagrecimento</h3>
+        </a>
+        <a href="produtos.html?cat=Recuperação" class="card-produto" style="text-align:center;padding:2rem 1rem">
+          <div style="font-size:3rem;margin-bottom:0.5rem">🛡️</div>
+          <h3>Recuperação</h3>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- VANTAGENS -->
+  <section class="secao">
+    <div class="container">
+      <h2 class="secao-titulo">Por que comprar na SUPLE FIT?</h2>
+      <div class="grid-produtos" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:2rem">
+        <div class="card-produto" style="padding:2rem;text-align:center">
+          <div style="font-size:2.5rem;margin-bottom:1rem">🚚</div>
+          <h3>Entrega Rápida</h3>
+          <p style="color:var(--cor-texto-sec);margin-top:0.5rem">Enviamos para todo o Brasil em até 5 dias úteis.</p>
+        </div>
+        <div class="card-produto" style="padding:2rem;text-align:center">
+          <div style="font-size:2.5rem;margin-bottom:1rem">✅</div>
+          <h3>Produtos Originais</h3>
+          <p style="color:var(--cor-texto-sec);margin-top:0.5rem">100% autênticos com nota fiscal garantida.</p>
+        </div>
+        <div class="card-produto" style="padding:2rem;text-align:center">
+          <div style="font-size:2.5rem;margin-bottom:1rem">🔒</div>
+          <h3>Compra Segura</h3>
+          <p style="color:var(--cor-texto-sec);margin-top:0.5rem">Ambiente criptografado e dados protegidos.</p>
+        </div>
+        <div class="card-produto" style="padding:2rem;text-align:center">
+          <div style="font-size:2.5rem;margin-bottom:1rem">💬</div>
+          <h3>Suporte Especializado</h3>
+          <p style="color:var(--cor-texto-sec);margin-top:0.5rem">Atendimento por chat com especialistas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>SUPLE FIT</h4>
+          <p style="color:var(--cor-texto-sec);font-size:0.9rem">A melhor loja de suplementos do Brasil. Qualidade, preço baixo e entrega rápida.</p>
+        </div>
+        <div>
+          <h4>Links</h4>
+          <a href="index.html">Início</a>
+          <a href="produtos.html">Produtos</a>
+          <a href="minha-conta.html">Minha Conta</a>
+        </div>
+        <div>
+          <h4>Ajuda</h4>
+          <a href="#">Trocas e Devoluções</a>
+          <a href="#">Prazo de Entrega</a>
+          <a href="#">Fale Conosco</a>
+        </div>
+        <div>
+          <h4>Contato</h4>
+          <p style="color:var(--cor-texto-sec);font-size:0.9rem">atendimento@suplefit.com.br<br>(11) 99999-9999</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2025 SUPLE FIT. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    renderizarProdutos('#destaques', p => p.destaque, 4);
+  </script>
+</body>
+</html>
+

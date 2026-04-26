@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrinho - SUPLE FIT</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">SUPLE<span>FIT</span></a>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+        <a href="minha-conta.html">Minha Conta</a>
+      </nav>
+      <div class="header-acoes">
+        <div id="header-auth"></div>
+        <a href="carrinho.html" class="btn-carrinho">
+          🛒 Carrinho
+          <span class="carrinho-contador" style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <section class="secao">
+    <div class="container">
+      <h2 class="secao-titulo">Meu Carrinho</h2>
+      <div id="carrinho-itens"></div>
+      <div id="carrinho-resumo"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        © 2025 SUPLE FIT. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>renderizarCarrinho();</script>
+</body>
+</html>
+

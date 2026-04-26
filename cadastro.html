@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cadastro - SUPLE FIT</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container">
+      <a href="index.html" class="logo">SUPLE<span>FIT</span></a>
+      <nav class="nav">
+        <a href="index.html">Início</a>
+        <a href="produtos.html">Produtos</a>
+      </nav>
+      <div class="header-acoes">
+        <a href="carrinho.html" class="btn-carrinho">
+          🛒 Carrinho
+          <span class="carrinho-contador" style="display:none">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <div class="auth-container">
+    <h2>📝 Criar Conta</h2>
+    <p>Cadastre-se para comprar e acompanhar seus pedidos</p>
+
+    <div id="msg"></div>
+
+    <div class="form-group">
+      <label>Nome Completo</label>
+      <input type="text" id="cad-nome" placeholder="Seu nome">
+    </div>
+    <div class="form-group">
+      <label>E-mail</label>
+      <input type="email" id="cad-email" placeholder="seu@email.com">
+    </div>
+    <div class="form-group">
+      <label>Senha</label>
+      <input type="password" id="cad-senha" placeholder="Crie uma senha">
+    </div>
+    <div class="form-group">
+      <label>Confirmar Senha</label>
+      <input type="password" id="cad-senha2" placeholder="Repita a senha">
+    </div>
+    <button class="btn btn-primario btn-bloco" onclick="fazerCadastro()" style="margin-top:0.5rem">Cadastrar</button>
+
+    <div class="auth-footer">
+      Já tem conta? <a href="login.html">Entrar</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        © 2025 SUPLE FIT. Todos os direitos reservados.
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    function fazerCadastro() {
+      const nome = document.getElementById('cad-nome').value;
+      const email = document.getElementById('cad-email').value;
+      const senha = document.getElementById('cad-senha').value;
+      const senha2 = document.getElementById('cad-senha2').value;
+
+      if (!nome || !email || !senha) {
+        document.getElementById('msg').innerHTML = '<div class="mensagem mensagem-erro">Preencha todos os campos.</div>';
+        return;
+      }
+      if (senha !== senha2) {
+        document.getElementById('msg').innerHTML = '<div class="mensagem mensagem-erro">As senhas não coincidem.</div>';
+        return;
+      }
+
+      setUsuario({ nome, email });
+      window.location.href = 'minha-conta.html';
+    }
+  </script>
+</body>
+</html>
+
